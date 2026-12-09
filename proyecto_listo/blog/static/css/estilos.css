@@ -1,0 +1,214 @@
+/* =====================================================================
+   estilos.css  -  sirve para CUALQUIER CRUD de Django
+   Solo usa etiquetas HTML (header, nav, main, article, form, button...),
+   así que NO hay que cambiar nada al cambiar de modelo.
+   Colores: cambia solo las variables de :root para otro tema.
+   ===================================================================== */
+:root {
+    --color-principal: #4f46e5;
+    --color-principal-oscuro: #3730a3;
+    --color-fondo: #f3f4f8;
+    --color-tarjeta: #ffffff;
+    --color-texto: #1f2937;
+    --color-suave: #6b7280;
+    --color-borde: #e2e5ec;
+    --color-peligro: #dc2626;
+    --color-peligro-fondo: #fef2f2;
+    --radio: 10px;
+    --sombra: 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-texto);
+    background: var(--color-fondo);
+}
+
+/* ---------- Cabecera y menú ---------- */
+header {
+    background: var(--color-principal);
+    color: #fff;
+    padding: 1.1rem 1rem .9rem;
+    box-shadow: var(--sombra);
+}
+header h1 {
+    max-width: 960px;
+    margin: 0 auto .6rem;
+    font-size: 1.5rem;
+    letter-spacing: .2px;
+}
+header nav {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    font-size: 0;            /* oculta los separadores " | " de texto */
+}
+header nav a {
+    font-size: .95rem;
+    color: #fff;
+    text-decoration: none;
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    transition: background .15s;
+}
+header nav a:hover { background: rgba(255, 255, 255, .3); }
+header hr { display: none; }
+
+/* ---------- Contenido ---------- */
+main {
+    max-width: 960px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+main > h2 {
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
+    color: var(--color-principal-oscuro);
+}
+main > h3 { margin: 1.5rem 0 .6rem; }
+hr { border: 0; border-top: 1px solid var(--color-borde); margin: 1rem 0; }
+
+a { color: var(--color-principal); }
+a:hover { color: var(--color-principal-oscuro); }
+
+/* ---------- Listados: cada <article> es una tarjeta ---------- */
+article {
+    background: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+}
+article { font-size: 0; }                /* oculta los separadores " | " de texto entre enlaces */
+article h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
+article p { margin: .15rem 0; font-size: 1rem; color: var(--color-suave); }
+article + hr { display: none; }          /* quita las rayas entre tarjetas */
+
+/* Enlaces de acción dentro de la tarjeta (Editar / Eliminar) */
+article a {
+    display: inline-block;
+    margin-top: .6rem;
+    margin-right: .3rem;
+    padding: .3rem .8rem;
+    font-size: .9rem;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 1px solid var(--color-principal);
+    color: var(--color-principal);
+}
+article a:hover { background: var(--color-principal); color: #fff; }
+article a[href*="eliminar"] {
+    border-color: var(--color-peligro);
+    color: var(--color-peligro);
+}
+article a[href*="eliminar"]:hover { background: var(--color-peligro); color: #fff; }
+
+/* Enlace "Crear ..." sobre el listado (su href contiene "crear") */
+main > p > a[href*="crear"] {
+    display: inline-block;
+    padding: .5rem 1rem;
+    margin-bottom: .6rem;
+    background: var(--color-principal);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+}
+main > p > a[href*="crear"]:hover { background: var(--color-principal-oscuro); }
+
+/* ---------- Formularios ---------- */
+form {
+    background: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    max-width: 640px;
+}
+form p { margin: 0 0 1rem; }
+form label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .25rem; }
+
+input[type="text"], input[type="number"], input[type="date"], input[type="email"],
+input[type="password"], input[type="search"], input[type="datetime-local"],
+select, textarea {
+    width: 100%;
+    padding: .55rem .7rem;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #cdd2dc;
+    border-radius: 8px;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, .18);
+}
+select[multiple] { min-height: 8rem; }
+textarea { min-height: 6rem; resize: vertical; }
+input[type="checkbox"], input[type="radio"] {
+    width: 1.1rem; height: 1.1rem; margin-right: .4rem;
+    vertical-align: middle; accent-color: var(--color-principal);
+}
+.helptext, form span.helptext { display: block; color: var(--color-suave); font-size: .82rem; }
+
+/* Errores de validación que pinta {{ formulario.as_p }} */
+.errorlist {
+    list-style: none;
+    margin: 0 0 .4rem;
+    padding: .4rem .7rem;
+    background: var(--color-peligro-fondo);
+    border-left: 3px solid var(--color-peligro);
+    border-radius: 6px;
+    color: var(--color-peligro);
+    font-size: .88rem;
+}
+
+/* ---------- Botones ---------- */
+button, input[type="submit"] {
+    font: inherit;
+    font-weight: 600;
+    padding: .55rem 1.2rem;
+    color: #fff;
+    background: var(--color-principal);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s;
+}
+button:hover, input[type="submit"]:hover { background: var(--color-principal-oscuro); }
+form a { margin-left: .6rem; }
+
+/* ---------- Resultados de búsqueda: los <p> que van después del <h3> "Resultados" ---------- */
+main > h3 ~ p {
+    background: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: .6rem 1rem;
+    margin: 0 0 .5rem;
+}
+
+/* ---------- Tablas (si el examen pide <table>) ---------- */
+table { width: 100%; border-collapse: collapse; background: var(--color-tarjeta);
+        border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); }
+th { background: var(--color-principal); color: #fff; text-align: left; }
+th, td { padding: .6rem .8rem; border-bottom: 1px solid var(--color-borde); }
+tr:hover td { background: #f8f9fc; }
+
+/* ---------- Pie ---------- */
+footer { text-align: center; color: var(--color-suave); font-size: .85rem; padding: 1rem 1rem 2rem; }
+body > hr { display: none; }
+
+@media (max-width: 600px) {
+    header h1 { font-size: 1.25rem; }
+    form { padding: 1rem; }
+}

@@ -1,12 +1,13 @@
 {# ✅ NO TOCAR. Plantilla principal: header + bloque content + footer. Todas las demás la heredan con {% extends 'blog/base.html' %}. #}
 {# ✏️ Si piden CSS/estilos globales o un <title> distinto, se cambia aquí. #}
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
     <title>{% block title %}Mi aplicación{% endblock %}</title>
 </head>
 

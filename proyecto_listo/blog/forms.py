@@ -238,7 +238,6 @@ class IntervencionForm(forms.ModelForm):
             )
         return cleaned
 
-
 class IntervencionBusquedaForm(forms.Form):
     texto = forms.CharField(required=False, label='Texto (nombre o descripción)')
     fecha_desde = forms.DateField(required=False, widget=FechaInput(), label='Programada desde')
