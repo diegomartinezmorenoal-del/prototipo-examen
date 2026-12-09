@@ -1,0 +1,13 @@
+{# ✏️ CAMBIAR el texto de bienvenida si quieres. #}
+{% extends 'blog/base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<h2>Inicio</h2>
+<ul>
+    {% for m in menu %}
+        <li><a href="{% url m.nombre|add:'_listar' %}">{{ m.titulo }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,39 @@
+{# ✅ NO TOCAR: lista + búsqueda + botones Editar/Eliminar para CUALQUIER modelo. #}
+{# ✏️ Opcional: para mostrar solo algunos campos, sustituye el bucle interior por {{ objeto.campo }}. #}
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+
+<h2>{{ titulo }}</h2>
+
+<a href="{% url nombre|add:'_crear' %}">Añadir nuevo</a>
+
+{# Formulario de búsqueda avanzada (solo si el modelo tiene BusquedaForm) #}
+{% if form %}
+<form method="GET">
+    {{ form.as_p }}
+    <button type="submit">Filtrar</button>
+    <a href="{% url nombre|add:'_buscar' %}">Limpiar</a>
+</form>
+{% endif %}
+
+<p>Resultados: {{ filas|length }}</p>
+
+{% for objeto, datos in filas %}
+    <div>
+        <ul>
+            {% for etiqueta, valor in datos %}
+                <li><strong>{{ etiqueta }}:</strong> {{ valor }}</li>
+            {% endfor %}
+        </ul>
+        <a href="{% url nombre|add:'_editar' objeto.pk %}">Editar</a>
+        <a href="{% url nombre|add:'_eliminar' objeto.pk %}">Eliminar</a>
+        <hr>
+    </div>
+{% empty %}
+    <p>No hay registros.</p>
+{% endfor %}
+
+{% endblock %}

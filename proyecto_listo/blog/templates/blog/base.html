@@ -1,0 +1,25 @@
+{# ✅ NO TOCAR. Plantilla principal: header + bloque content + footer. Todas las demás la heredan con {% extends 'blog/base.html' %}. #}
+{# ✏️ Si piden CSS/estilos globales o un <title> distinto, se cambia aquí. #}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Mi aplicación{% endblock %}</title>
+</head>
+
+<body>
+
+    {% include 'blog/header.html' %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% include 'blog/footer.html' %}
+
+</body>
+</html>

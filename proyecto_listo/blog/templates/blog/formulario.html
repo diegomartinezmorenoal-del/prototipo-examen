@@ -1,0 +1,22 @@
+{# ✅ NO TOCAR: sirve para crear, editar, login y registro. #}
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ titulo|default:"Formulario" }}{% endblock %}
+
+{% block content %}
+
+<h2>{{ titulo|default:"Formulario de registro" }}</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">{{ boton|default:"Guardar" }}</button>
+
+</form>
+
+<a href="{% url volver|default:'listar' %}">Volver</a>
+
+{% endblock %}
